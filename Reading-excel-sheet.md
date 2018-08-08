@@ -2,7 +2,7 @@
 
 The most standard way to read excel sheet is to follow the 2 steps below:
 
-1. Define Reading Definition into Excel sheet
+1. Define Read Definition into Excel sheet
 2. Use `org.xlbean.reader.XlBeanReader#read` to get a Map object with the defined data
 
 ## STEP 1. Define Reading Definition into Excel sheet
@@ -21,7 +21,7 @@ The most standard way to read excel sheet is to follow the 2 steps below:
 
     ![Example of excel sheet](https://user-images.githubusercontent.com/23234132/29244923-4f5cba56-8002-11e7-929d-617a9ea38d83.png "Example of Excel Sheet")
 
-## STEP 2. 
+## STEP 2. Write Java Code
 
 ```java
 InputStream in = new FileInputStream("example/presidents.xlsx");
