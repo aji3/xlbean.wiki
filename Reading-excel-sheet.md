@@ -105,11 +105,11 @@ System.out.println(noOptionTable.get(1).get("defaultCellType"));// 1.0
 System.out.println(noOptionTable.get(1).get("stringCellType")); // 1
 ```
 
-This is because on the left column Excel treat the value as ** Number ** and on the right it is ** String **.
+This is because on the left column Excel treat the value as **Number** and on the right it is **String**.
 
-To control the case like this, xlbean has a ** concept of "options" to add behavior to each definition.**
+To control the case like this, xlbean has a **concept of "options" to add behavior to each definition.**
 
-For this specific case, this can be controlled by using ** type ** option shown below.
+For this specific case, this can be controlled by using **type** option shown below.
 
 ### Option：type - Explicitly declare the type of the cell
 
