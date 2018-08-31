@@ -111,7 +111,7 @@ To control the case like this, xlbean has a **concept of "options" to add behavi
 
 For this specific case, this can be controlled by using **type** option shown below.
 
-### Option：type - Explicitly declare the type of the cell
+### Option：type - Specify the way to read the cell
 
 Available types：
 * **string** - Force to load value as String. Format of the String follow the specification of `org.apache.poi.ss.usermodel.DataFormatter` of Apache POI. There are known issue on formatting Date type.
