@@ -1,6 +1,6 @@
 # Overview
 
-The most standard way to read excel sheet is to follow the 2 steps below:
+Standard way to read excel sheet is to follow the 2 steps below:
 
 1. Define Read Definition into Excel sheet
 2. Use `org.xlbean.reader.XlBeanReader#read` to get a Map object with the defined data
