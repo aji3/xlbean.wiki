@@ -77,7 +77,7 @@ System.out.println(stats.string("gdp"));// 18558000000000000
 
 ## Multiple Sheets in 1 Workbook
 
-When a Workbook has multiple sheets, only the sheets with **"####"** defined in R1C1 cell will become targets to be loaded.
+When a Workbook has multiple sheets, all the sheets with "####" defined in R1C1 will become the target of the xlbean. In other words, as long as R1C1 kept blank, the sheet will not be loaded so that you don't have to remove sheets in order to have better performance on loading.
 
 If the target sheets has columns with the same name, they will be loaded by the rule below:
 
