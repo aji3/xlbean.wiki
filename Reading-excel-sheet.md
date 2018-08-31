@@ -37,7 +37,7 @@ System.out.println(list.get(0).get("dateOfBirth")); // 1917-05-29T00:00:00.000
 List<President> presidents = bean.listOf("presidents", President.class);
 ```
 
-# Major features
+# Features
 
 ## Read Individual Cell (non-table cell)
 
@@ -89,6 +89,7 @@ If the target sheets has columns with the same name, they will be loaded by the 
 In consequence of the characteristics of Excel or Apache POI which this library wraps, data loaded into the program might be different from the expression on the Excel sheet.
 
 For instance, table shown in the example below will have different values for the left and right column.
+
 <img width="471" alt="example_excel_option" src="https://user-images.githubusercontent.com/23234132/29818705-8c904700-8cf8-11e7-8077-6d0a237df149.PNG">
 
 ```
@@ -137,50 +138,6 @@ System.out.println(limitedTable.get(0).string("value"));// 0.0 <= The list is st
 System.out.println(limitedTable.get(1).string("value"));// 1.0
 ```
 
-### Option：index - Enable index search by using value of the column 
-
-<img width="450" alt="example_excel_option_3" src="https://user-images.githubusercontent.com/23234132/30059107-b105da8e-9278-11e7-9810-03b2d45a2395.PNG">
-
-```java
-XlList presidents = bean.beans("presidents");
-Map<String, String> condition = new HashMap<>();
-condition.put("id", "45");
-
-XlBean p = presidents.find(condition);
-System.out.println(p);// {name=Donald Trump, dateOfBirth=1946-06-14T00:00:00.000, id=45, ...}
-p = presidents.findByIndex(condition);
-System.out.println(p);// {name=Donald Trump, dateOfBirth=1946-06-14T00:00:00.000, id=45, ...}
-```
-
-2 methods for searching `XlBean#find` and `XlBean#findByIndex` will returns the same result eventually, however the behavior inside is different.
-
-`XlBean#find` loops for all the data until it gets the bean corresponds to the condition given.
-
-`XlBean#findByIndex` doesn't loop at all. When index option is configured, xlbean creates a HashMap using value of the column with index option as keys and the row itself as values, and `findByIndex` checks the HashMap to get the value.
-This feature might be useful for usecase when the loaded value need to be searched multiple times.
-
-Composite key can be used by defining index option of the same name to multiple columns.
-
-### Option: listToProp - Define multiple single values in a list
-
-To define a single cell value, definition like below is needed:
-
-|| val1, val2, val3 |
-|---|---|
-| val1 | this is a test value |
-| val2 | another test value |
-| val3 | again another test value |
-
-It is not convenient when a lot of variable names are there in a column. 
-
-Instead of above, by using `listToProp=key` and `listToProp=value` option, they can be defined in a simple list:
-
-||some_list#key?listToProp=key|some_list#value?listToProp=value|
-|---|---|---|
-|some_list#~|val1| this is a test value |
-|| val2 | another test value |
-|| val3 | again another test value |
-
 ## Table to Sideway
 
 Table grows to sideways can also be loaded.
@@ -207,7 +164,7 @@ XlBean bean = reader.read(in);
 
 As shown in the above list, `ExcelCommentDefinitionLoader` need to be given to the constructor of `XlBeanReader`.
 
-Note） Mark to validate the sheet is needed as a comment for R1C1.
+Note） Symbol to validate the sheet is needed as a comment for R1C1.
 
 ## Options for Comment Definition Mode
 
