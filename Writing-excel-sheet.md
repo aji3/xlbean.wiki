@@ -47,3 +47,9 @@ writer.write(
     outBean,
     new FileOutputStream("newPresidents.xlsx"));
 ```
+
+This program will create a file "newPresidents.xlsx" which looks like this:
+
+![image](https://user-images.githubusercontent.com/23234132/50533971-3bdf9400-0b78-11e9-9df5-6182ebccb9e2.png)
+
+name, stats.totalArea and stats.gdp are not populated because only "presidents" has been set in the above example code.
