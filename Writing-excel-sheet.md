@@ -21,13 +21,29 @@ Unlike Reading, it requires 3 parameters for `write` method. That are:
 * `OutputStream` to write populated excel file
 
 ```
+// Read data from Excel file
 InputStream in = new FileInputStream("example/presidents.xlsx");
 XlBeanReader reader = new XlBeanReader();
 XlBean bean = reader.read(in);
 
+// Convert XlBean to other class
+List<President> presidents = bean.listOf("presidents", President.class);
+
+// Make a small update
+List<President> sortedPresidents = presidents
+    .stream()
+    .sorted(Comparator.comparing(President::getNumberOfDaysInOffice).reversed())
+    .collect(Collectors.toList());
+
+// XlBean to write out to Excel file
+XlBean outBean = XlBeanFactory.getInstance().createBean();
+// Since `sortedPresidents` is a list of non-XlBean, using `set(String key, Object value)` to set to XlBean.
+outBean.set("presidents", sortedPresidents);
+
+// Write `outBean` to `newPresidents.xlsx`
 XlBeanWriter writer = new XlBeanWriter();
 writer.write(
     new FileInputStream("example/presidents_blank.xlsx"),
-    bean,
+    outBean,
     new FileOutputStream("newPresidents.xlsx"));
 ```
