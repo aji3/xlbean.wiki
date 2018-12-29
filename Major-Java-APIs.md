@@ -1,6 +1,6 @@
 # Read Excel file
 
-## Read XlBean only
+## Read Excel to get XlBean
 
 * `XlBean read(InputStream)`
 * `XlBean read(File)`
@@ -12,7 +12,7 @@ XlBeanReader reader = new XlBeanReader();
 XlBean bean = reader.read(in);
 ```
 
-## Read XlBean and Definitions
+## Read Excel to get XlBean and Definitions
 
 * `XlBeanReaderContext readContext(InputStream)`
 * `XlBeanReaderContext readContext(File)`
