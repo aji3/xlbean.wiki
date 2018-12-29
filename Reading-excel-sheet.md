@@ -37,7 +37,9 @@ System.out.println(list.get(0).get("dateOfBirth")); // 1917-05-29T00:00:00.000
 List<President> presidents = bean.listOf("presidents", President.class);
 ```
 
-# Features
+# Other Features
+
+Check [HERE](https://github.com/aji3/xlbean/tree/develop/src/test/java/org/xlbean/example) for the actual code examples and check [HERE]() for the Excel examples.
 
 ## Read Individual Cell (non-table cell)
 
@@ -86,7 +88,7 @@ If the target sheets has columns with the same name, they will be loaded by the 
 
 ## Options
 
-In consequence of the characteristics of Excel or Apache POI which this library wraps, data loaded into the program might be different from the expression on the Excel sheet.
+In consequence of the characteristics of Excel or [Apache POI](https://poi.apache.org/) which this library wraps, data loaded into the program might be different from the expression on the Excel sheet.
 
 For instance, table shown in the example below will have different values for the left and right column.
 
@@ -157,12 +159,14 @@ Instead of using row 1 and column 1 for the definition, comment feature of Excel
 <img width="544" alt="example_excel_comment" src="https://user-images.githubusercontent.com/23234132/30059718-41e2e266-927b-11e7-8cda-52b9da2c9c36.PNG">
 
 ```java
-XlBeanReader reader = new XlBeanReader(new ExcelCommentDefinitionLoader());
+XlBeanReader reader = new XlBeanReaderBuilder()
+    .definitionLoader(new ExcelCommentDefinitionLoader())
+    .build();
 InputStream in = XlBeanReaderTest.class.getResourceAsStream("TestBook_presidents_comment.xlsx");
 XlBean bean = reader.read(in);
 ```
 
-As shown in the above list, `ExcelCommentDefinitionLoader` need to be given to the constructor of `XlBeanReader`.
+As shown in the above list, `ExcelCommentDefinitionLoader` should be set to `XlBeanReaderBuilder`.
 
 Note） Symbol to validate the sheet is needed as a comment for R1C1.
 
