@@ -35,7 +35,7 @@ XlBean itself is a implementation of `java.util.Map` so it supports `Object get(
 * `XlBean bean(String key)`
 * `List<XlBean> beans(String key)`
 
-## Convert primitive values
+## Convert to primitive values
 
 * `String string(String key)`
 * `List<String> strings(String key)`
