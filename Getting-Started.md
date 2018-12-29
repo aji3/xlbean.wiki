@@ -52,7 +52,7 @@ InputStream in = new FileInputStream("example/presidents.xlsx");
 XlBeanReader reader = new XlBeanReader();
 XlBean bean = reader.read(in);
 
-XlList list = bean.beans("presidents");
+List<XlBean> list = bean.beans("presidents");
 // List filled with Map of String
 System.out.println(list.get(0).get("name")); // John F. Kennedy
 System.out.println(list.get(0).get("dateOfBirth")); // 1917-05-29T00:00:00.000
