@@ -14,7 +14,7 @@
     <dependency>
         <groupId>org.xlbean</groupId>
         <artifactId>xlbean</artifactId>
-        <version>0.2.2</version>
+        <version>0.3.0</version>
     </dependency>
 </dependencies>
 ```
@@ -25,7 +25,7 @@ repositories {
      jcenter()
 }
 dependencies {
-    compile group: 'org.xlbean', name: 'xlbean', version:'0.2.2'
+    compile group: 'org.xlbean', name: 'xlbean', version:'0.3.0'
 }
 ```
 
