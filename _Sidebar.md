@@ -2,5 +2,6 @@
 * [[Getting Started]]
 * [[Reading excel sheet]]
 * [[Writing excel sheet]]
+* [[Option]]
 * [[Major Java APIs]]
 * [[Access definition data]]
