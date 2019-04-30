@@ -17,28 +17,28 @@ Column B and C are simply showing the difference of default behavior between **G
 Value of **General** cell is number hence for "0", "0.0" is set. On the other hand, **Text** cell is String hence "0" is "0".
 And Column D and E shows how this behavior changes by this option.
 
-![image](https://user-images.githubusercontent.com/23234132/55675850-d5e77300-5903-11e9-863c-67ca80ff88b9.png)
+![image](https://user-images.githubusercontent.com/23234132/56999925-53915c80-6bec-11e9-929c-d7387e208205.png)
 
 ```
 InputStream in = new FileInputStream("example/optionExample.xlsx");
 XlBeanReader reader = new XlBeanReader();
 XlBean bean = reader.read(in);
 
-List<XlBean> readAsExample = bean.beans("readAsExample");
+List<XlBean> readAsExample = bean.beans("readAs");
 
 // no option
-System.out.println(readAsExample.get(0).get("defaultCellType")); // 0.0
-System.out.println(readAsExample.get(0).get("stringCellType")); // 0
+System.out.println(readAsExample.get(0).get("defType")); // 0.0
+System.out.println(readAsExample.get(0).get("strType")); // 0
 
-System.out.println(readAsExample.get(1).get("defaultCellType")); // 1.0
-System.out.println(readAsExample.get(1).get("stringCellType")); // 1
+System.out.println(readAsExample.get(1).get("defType")); // 1.0
+System.out.println(readAsExample.get(1).get("strType")); // 1
 
 // readAs=text
-System.out.println(readAsExample.get(0).get("defaultCellTypeWithOption")); // 0 <- Changed from 0.0 by readAs=text
-System.out.println(readAsExample.get(0).get("stringCellTypeWithOption")); // 0
+System.out.println(readAsExample.get(0).get("defWithOption")); // 0 <- Changed from 0.0 by readAs=text
+System.out.println(readAsExample.get(0).get("strWithOption")); // 0
 
-System.out.println(readAsExample.get(1).get("defaultCellTypeWithOption")); // 1 <- Changed from 0.0 by readAs=text
-System.out.println(readAsExample.get(1).get("stringCellTypeWithOption")); // 1
+System.out.println(readAsExample.get(1).get("defWithOption")); // 1 <- Changed from 0.0 by readAs=text
+System.out.println(readAsExample.get(1).get("strWithOption")); // 1
 ```
 
 ### Available values：
