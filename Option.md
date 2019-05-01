@@ -112,6 +112,8 @@ ignoreBlankMap=[
 
 ### Description
 
+For nested list in list, you can define it by **"list#listInList[0]"**, **"list#listInList[1]"** in columns of the parent list. If there are any values exist for listInList then the result will look straight forward, however if there are no values at all, there are 2 cases which you should be aware of. By default, this kind of blank list is ignored. It means that listInList doesn't appear in the element of the parent list. If you want blank list object in the parent list, use `ignoreBlankList=false` option.
+
 ![image](https://user-images.githubusercontent.com/23234132/55663234-a595cb00-5856-11e9-9a59-eb77e517e9d0.png)
 
 ![image](https://user-images.githubusercontent.com/23234132/55663245-be9e7c00-5856-11e9-9b4f-11bbe75a8cec.png)
